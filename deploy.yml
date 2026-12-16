@@ -1,9 +1,10 @@
-name: Auto-Deploy DLS 2026 Hub
+name: DLS 2026 CI/CD Pipeline
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 permissions:
   contents: read
@@ -11,23 +12,49 @@ permissions:
   id-token: write
 
 jobs:
+  # Stage 1: Quality & Security Checks
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML structure
+        run: |
+          sudo apt-get update && sudo apt-get install -y tidy
+          tidy -q -e index.html || [ $? -eq 1 ]
+
+      - name: Build Docker image
+        run: docker build -t dls2026-hub:${{ github.sha }} .
+
+      - name: Scan Docker image for vulnerabilities (Trivy)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'dls2026-hub:${{ github.sha }}'
+          format: 'table'
+          exit-code: '0'
+          severity: 'CRITICAL,HIGH'
+
+  # Stage 2: Deploy to Cloud (only runs on main branch after tests pass)
   deploy:
+    needs: test-and-scan
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site files
+      - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
 
-      - name: Deploy to Cloud
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
