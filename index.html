@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLS 2026 | Dream Club Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0b132b, #1c2541);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: #16213e;
+      border: 2px solid #00f5d4;
+      border-radius: 16px;
+      max-width: 650px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      display: inline-block;
+      background: #00f5d4;
+      color: #0b132b;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    p.subtitle { color: #a8b2d1; margin-bottom: 24px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: #0b132b;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-box h2 { color: #00f5d4; font-size: 1.5rem; }
+    .stat-box span { font-size: 0.85rem; color: #a8b2d1; }
+    .squad { background: #0b132b; padding: 18px; border-radius: 10px; }
+    .squad h3 { margin-bottom: 10px; color: #00f5d4; }
+    .squad li { list-style: none; padding: 6px 0; border-bottom: 1px solid #1c2541; }
+    .squad li:last-child { border-bottom: none; }
+    footer { margin-top: 20px; font-size: 0.8rem; color: #8892b0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">DLS 2026 • LIVE CLOUD BUILD</span>
+    <h1>Scarborough United FC</h1>
+    <p class="subtitle">Division: Legendary • Formation: 4-3-3 Attack</p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h2>92.4</h2>
+        <span>Team Rating</span>
+      </div>
+      <div class="stat-box">
+        <h2>148</h2>
+        <span>Season Wins</span>
+      </div>
+      <div class="stat-box">
+        <h2>5 ★</h2>
+        <span>Stadium Level</span>
+      </div>
+    </div>
+
+    <div class="squad">
+      <h3>Starting Key Players</h3>
+      <ul>
+        <li><strong>ST:</strong> Erling Haaland (96 OVR) — Captain</li>
+        <li><strong>LW:</strong> Vinícius Júnior (95 OVR)</li>
+        <li><strong>CM:</strong> Jude Bellingham (94 OVR)</li>
+        <li><strong>GK:</strong> Alisson Becker (93 OVR)</li>
+      </ul>
+    </div>
+
+    <footer>
+      Deployed automatically via GitHub Actions CI/CD Pipeline
+    </footer>
+  </div>
+</body>
+</html>
